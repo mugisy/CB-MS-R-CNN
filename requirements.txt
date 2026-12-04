@@ -1,0 +1,6 @@
+# Core research deps NOT covered by the mim/torch install (see docs/INSTALL.md).
+
+numpy>=1.23,<2.0
+scipy>=1.10
+opencv-python>=4.7
+pycocotools>=2.0.6
