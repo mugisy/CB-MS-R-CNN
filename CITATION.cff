@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the following work."
+title: "A Context-Balanced Mask-Scoring R-CNN for Sidewalk Concrete Pavement Defect Segmentation"
+authors:
+  - family-names: "<Last>"
+    given-names: "<First>"
+version: 1.0.0
+date-released: "2026-12-04"
+license: MIT
+repository-code: "https://github.com/mugisy/CB-MS-R-CNN"
+keywords:
+  - Data augmentation
+  - Instance segmentation
+  - Mask scoring
+  - Mask R-CNN
+  - Sidewalk defect detection
