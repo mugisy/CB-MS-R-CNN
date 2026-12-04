@@ -61,10 +61,61 @@ See [`docs/REPRODUCE.md`](docs/REPRODUCE.md) for the exact command-for-table map
 
 ## Repository layout
 
-See [`MANIFEST.md`](MANIFEST.md). In short: custom configs live in
-`configs/sidewalk/`, the custom mask loss is registered under
-`mmdet/models/losses/`, and the copy-paste transform is loaded via
-`custom_imports` so no edit to the MMDetection source is needed for it.
+See [`MANIFEST.md`](MANIFEST.md) for the files that overlay onto MMDetection.
+
+```text
+cb-ms-rcnn/
+├── README.md
+├── LICENSE
+├── CITATION.cff
+├── .gitignore
+├── .gitattributes
+├── requirements.txt
+├── environment.yml
+├── MANIFEST.md                      # exactly which files overlay onto mmdetection
+├── configs/
+│   └── sidewalk/
+│       ├── __init__.py
+│       ├── context_aware_copypaste.py
+│       ├── bce_dice_mask_loss.py                       # see note in §4
+│       ├── mask-rcnn_r50_fpn_baseline_concrete.py      # A0 baseline
+│       ├── mask-rcnn_r50_fpn_ctxcp_concrete.py         # full CB-MS R-CNN
+│       ├── A1_vanilla_copypaste.py
+│       ├── A2_classbalanced.py
+│       ├── A3_context_aware.py
+│       ├── A4_bce_dice.py
+│       ├── A5_seesaw_normed.py
+│       └── A6_mask_scoring.py                          # full model
+├── mmdet_patch/
+│   └── models/
+│       └── losses/
+│           ├── bce_dice_mask_loss.py                   # canonical copy of the loss
+│           └── __init__.py.patch                       # registration patch
+├── tools/
+│   ├── best_aggregate.py            # aggregate seed runs -> mean±std
+│   ├── compare_baseline.py          # paired t-test + Wilcoxon
+│   └── compute_class_weights.py     # inverse-frequency paste weights from COCO json
+├── scripts/
+│   ├── setup_pythonpath.sh
+│   ├── setup_pythonpath.ps1
+│   ├── train_full.sh
+│   ├── train_seed_sweep.sh          # steps 5 & 6
+│   ├── run_ablation.sh              # step 9
+│   └── evaluate_best.sh
+├── docs/
+│   ├── INSTALL.md
+│   ├── DATA.md
+│   ├── TRAINING.md
+│   ├── REPRODUCE.md
+│   └── FAQ_WINDOWS.md
+└── data/
+    └── sidewalk_concrete/
+        └── README.md               # layout + download instructions (data not tracked)
+```
+
+The copy-paste transform is loaded through each config's `custom_imports`
+block, so it does not need to be copied into MMDetection when `configs/sidewalk`
+is on `PYTHONPATH`.
 
 ## Citation
 
