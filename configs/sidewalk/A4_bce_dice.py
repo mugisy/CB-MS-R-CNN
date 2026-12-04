@@ -2,7 +2,7 @@
 _base_ = ['./A3_context_aware.py']
 
 custom_imports = dict(
-    imports=['context_aware_copypaste'],
+    imports=['context_aware_copypaste', 'bce_dice_mask_loss'],
     allow_failed_imports=False)
 
 model = dict(

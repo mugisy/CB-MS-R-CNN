@@ -6,7 +6,7 @@ _base_ = [
 
 # Register the two custom modules (must be importable; see training notes).
 custom_imports = dict(
-    imports=['context_aware_copypaste'],
+    imports=['context_aware_copypaste', 'bce_dice_mask_loss'],
     allow_failed_imports=False)
 
 # ------------------------- classes / weights -------------------------
