@@ -75,7 +75,6 @@ cb-ms-rcnn/
 ├── MANIFEST.md                      # exactly which files overlay onto mmdetection
 ├── configs/
 │   └── sidewalk/
-│       ├── __init__.py
 │       ├── context_aware_copypaste.py
 │       ├── bce_dice_mask_loss.py                       # see note in §4
 │       ├── mask-rcnn_r50_fpn_baseline_concrete.py      # A0 baseline
