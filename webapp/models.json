@@ -1,0 +1,51 @@
+[
+  {
+    "id": "a0-baseline",
+    "name": "A0 — Mask R-CNN baseline",
+    "config": "configs/sidewalk/mask-rcnn_r50_fpn_baseline_concrete.py",
+    "checkpoint": "checkpoints/Mask_R-CNN_baseline.pth",
+    "classes": ["crack", "defective_curb", "spalling", "weed"]
+  },
+  {
+    "id": "a1-vanilla-copypaste",
+    "name": "A1 — Vanilla copy-paste",
+    "config": "configs/sidewalk/A1_vanilla_copypaste.py",
+    "checkpoint": "checkpoints/Vanilla_copy-paste.pth",
+    "classes": ["crack", "defective_curb", "spalling", "weed"]
+  },
+  {
+    "id": "a2-classbalanced",
+    "name": "A2 — Class-balanced sampling",
+    "config": "configs/sidewalk/A2_classbalanced.py",
+    "checkpoint": "checkpoints/a2_classbalanced.pth",
+    "classes": ["crack", "defective_curb", "spalling", "weed"]
+  },
+  {
+    "id": "a3-context-aware",
+    "name": "A3 — Context-aware copy-paste",
+    "config": "configs/sidewalk/A3_context_aware.py",
+    "checkpoint": "checkpoints/a3_context_aware.pth",
+    "classes": ["crack", "defective_curb", "spalling", "weed"]
+  },
+  {
+    "id": "a4-bce-dice",
+    "name": "A4 — BCE + Dice mask loss",
+    "config": "configs/sidewalk/A4_bce_dice.py",
+    "checkpoint": "checkpoints/a4_bce_dice.pth",
+    "classes": ["crack", "defective_curb", "spalling", "weed"]
+  },
+  {
+    "id": "a5-seesaw-normed",
+    "name": "A5 — Seesaw + normalized head",
+    "config": "configs/sidewalk/A5_seesaw_normed.py",
+    "checkpoint": "checkpoints/a5_seesaw_normed.pth",
+    "classes": ["crack", "defective_curb", "spalling", "weed"]
+  },
+  {
+    "id": "a6-mask-scoring",
+    "name": "A6 — Full CB-MS R-CNN",
+    "config": "configs/sidewalk/A6_mask_scoring.py",
+    "checkpoint": "checkpoints/CB-MS_R-CNN.pth",
+    "classes": ["crack", "defective_curb", "spalling", "weed"]
+  }
+]

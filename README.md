@@ -1,5 +1,7 @@
 # CB-MS R-CNN: Context-Balanced Mask-Scoring R-CNN for Sidewalk Defect Segmentation
 
+**Web inference:** [Setup and usage](docs/WEB_APP.md)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![MMDetection](https://img.shields.io/badge/MMDetection-3.3.0-blue.svg)](https://github.com/open-mmlab/mmdetection)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.1.0%2Bcu118-ee4c2c.svg)](https://pytorch.org/)
@@ -59,6 +61,19 @@ bash scripts/evaluate_best.sh
 
 See [`docs/REPRODUCE.md`](docs/REPRODUCE.md) for the exact command-for-table mapping.
 
+## Web inference
+
+The local web interface supports image uploads, confidence filtering, annotated
+results, CSV summaries, and CPU or CUDA inference. See
+[`docs/WEB_APP.md`](docs/WEB_APP.md) for setup and checkpoint filenames. After
+installing the project dependencies and adding model weights, start it with:
+
+```bash
+python webapp/app.py
+```
+
+Then open `http://127.0.0.1:7860`.
+
 ## Repository layout
 
 See [`MANIFEST.md`](MANIFEST.md) for the files that overlay onto MMDetection.
@@ -73,6 +88,7 @@ cb-ms-rcnn/
 ├── requirements.txt
 ├── environment.yml
 ├── MANIFEST.md                      # exactly which files overlay onto mmdetection
+├── checkpoints/                     # add trained model weights here
 ├── configs/
 │   └── sidewalk/
 │       ├── context_aware_copypaste.py
@@ -101,9 +117,16 @@ cb-ms-rcnn/
 │   ├── train_seed_sweep.sh          # steps 5 & 6
 │   ├── run_ablation.sh              # step 9
 │   └── evaluate_best.sh
+├── webapp/
+│   ├── app.py
+│   ├── models.json
+│   ├── static/
+│   ├── templates/
+│   └── tests/
 ├── docs/
 │   ├── INSTALL.md
 │   ├── DATA.md
+│   ├── WEB_APP.md
 │   ├── TRAINING.md
 │   ├── REPRODUCE.md
 │   └── FAQ_WINDOWS.md

@@ -1,6 +1,8 @@
-# Core research deps NOT covered by the mim/torch install (see docs/INSTALL.md).
+# Core research and web-app deps not covered by the mim/torch install.
 
 numpy>=1.23,<2.0
 scipy>=1.10
 opencv-python>=4.7
 pycocotools>=2.0.6
+Flask>=3.0,<4.0
+Pillow>=9.0
