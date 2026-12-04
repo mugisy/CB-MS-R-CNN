@@ -1,0 +1,17 @@
+name: sidewalk
+channels: [conda-forge]
+dependencies:
+  - python=3.9
+  - pip
+  - pip:
+      # 1) PyTorch (CUDA 11.8) — install first, from the torch index:
+      #    pip install torch==2.1.0 torchvision==0.16.0 torchaudio==2.1.0 \
+      #        --index-url https://download.pytorch.org/whl/cu118
+      # 2) OpenMMLab stack:
+      #    pip install -U openmim
+      #    mim install mmengine "mmcv==2.1.0"
+      #    (mmdet 3.3.0 installed from source, see docs/INSTALL.md)
+      - numpy<2.0
+      - scipy>=1.10
+      - opencv-python>=4.7
+      - pycocotools>=2.0.6
