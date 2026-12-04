@@ -1,0 +1,11 @@
+--- a/mmdet/models/losses/__init__.py
++++ b/mmdet/models/losses/__init__.py
+@@
+ from .accuracy import Accuracy, accuracy
++from .bce_dice_mask_loss import BCEDiceMaskLoss
+ ...
+ __all__ = [
+     'accuracy', 'Accuracy',
++    'BCEDiceMaskLoss',
+     ...
+ ]
