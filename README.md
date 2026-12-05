@@ -4,6 +4,8 @@
 [![MMDetection](https://img.shields.io/badge/MMDetection-3.3.0-blue.svg)](https://github.com/open-mmlab/mmdetection)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.1.0%2Bcu118-ee4c2c.svg)](https://pytorch.org/)
 
+**Browser inference:** [Open the static frontend](index.html) · [Usage and validation notes](docs/BROWSER_INFERENCE.md)
+
 Official implementation of **CB-MS R-CNN**, an instance-segmentation model for
 concrete sidewalk surface defects (cracks, defective curbs, spalling, weed
 outgrowth). The method decomposes the Mask R-CNN pipeline into three
@@ -78,13 +80,13 @@ cb-ms-rcnn/
 │       ├── context_aware_copypaste.py
 │       ├── bce_dice_mask_loss.py                       # see note in §4
 │       ├── mask-rcnn_r50_fpn_baseline_concrete.py      # A0 baseline
-│       ├── mask-rcnn_r50_fpn_ctxcp_concrete.py         # full CB-MS R-CNN
+│       ├── mask-rcnn_r50_fpn_ctxcp_concrete.py         # A7 full CB-MS R-CNN
 │       ├── A1_vanilla_copypaste.py
 │       ├── A2_classbalanced.py
 │       ├── A3_context_aware.py
 │       ├── A4_bce_dice.py
 │       ├── A5_seesaw_normed.py
-│       └── A6_mask_scoring.py                          # full model
+│       └── A6_mask_scoring.py                          # A6 decision-space ablation
 ├── mmdet_patch/
 │   └── models/
 │       └── losses/

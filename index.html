@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a22">
+  <meta name="description" content="Run CB-MS R-CNN sidewalk defect segmentation in your browser.">
+  <title>CB-MS R-CNN | Browser inference</title>
+  <link rel="stylesheet" href="browser.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.17.3/dist/ort.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script defer src="browser.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="CB-MS R-CNN home">
+      <span class="brand-mark">CB</span>
+      <span><strong>CB-MS R-CNN</strong><small>Browser inference</small></span>
+    </a>
+    <div class="header-actions">
+      <span id="runtime-status" class="status-pill" role="status">Loading browser runtime…</span>
+      <div class="font-controls" aria-label="Font size">
+        <button id="font-smaller" type="button" aria-label="Decrease font size">A−</button>
+        <button id="font-larger" type="button" aria-label="Increase font size">A+</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">INSTANCE SEGMENTATION · CB-MS R-CNN</p>
+        <h1>Sidewalk defect detection</h1>
+        <p class="hero-copy">Load the CB-MS R-CNN ONNX model, add pavement images, and review segmented defects. Inference runs in this browser; images are not uploaded.</p>
+      </div>
+      <div class="model-chip"><span class="chip-dot"></span> Four defect classes</div>
+    </section>
+
+    <section class="notice" role="note">
+      <strong>Model validation notice</strong>
+      <span>The current browser export is experimental, and detection parity with the PyTorch reference has not been established. Verify results against the reference model before operational use.</span>
+    </section>
+
+    <div class="workspace">
+      <section class="panel controls">
+        <div class="section-title">
+          <span class="step">01</span>
+          <div><h2>Load CB-MS R-CNN model</h2><p>Select the exported ONNX file. The large model stays on your device.</p></div>
+        </div>
+
+        <label class="field-label" for="model-file">CB-MS R-CNN ONNX MODEL</label>
+        <input id="model-file" class="file-control" type="file" accept=".onnx,application/onnx">
+        <p id="model-status" class="field-hint">Choose the CB-MS R-CNN ONNX file to enable inference.</p>
+
+        <div class="field-row">
+          <div class="field-block">
+            <label class="field-label" for="device-select">BROWSER DEVICE</label>
+            <select id="device-select" class="control-input">
+              <option value="wasm">CPU · WebAssembly</option>
+              <option value="webgpu" disabled>GPU · WebGPU unavailable</option>
+            </select>
+          </div>
+          <span id="device-hint" class="device-hint">CPU available</span>
+        </div>
+
+        <div class="range-header">
+          <label class="field-label" for="confidence">CONFIDENCE THRESHOLD</label>
+          <output id="confidence-value" for="confidence">0.35</output>
+        </div>
+        <input id="confidence" class="range" type="range" min="0" max="1" step="0.01" value="0.35">
+        <div class="range-captions"><span>More detections</span><span>Higher certainty</span></div>
+
+        <div class="section-divider"></div>
+        <div class="section-title upload-title">
+          <span class="step">02</span>
+          <div><h2>Add images</h2><p>JPG, JPEG, or PNG · up to 100 images · 20 MB each</p></div>
+        </div>
+        <label id="drop-zone" class="drop-zone" for="image-files">
+          <input id="image-files" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple>
+          <span class="upload-mark" aria-hidden="true">↑</span>
+          <strong>Drop images here or <span>browse files</span></strong>
+          <small>Images are processed one at a time in your browser</small>
+        </label>
+        <div id="selected-files" class="selected-files" aria-live="polite"></div>
+
+        <button id="run-button" class="primary-button" type="button" disabled>
+          <span>Run detection</span><span aria-hidden="true">→</span>
+        </button>
+        <p class="privacy-note">◇ Images stay on this device. The ONNX runtime and ZIP utility load from public CDNs.</p>
+        <div id="error-message" class="error-message" role="alert" hidden></div>
+      </section>
+
+      <section class="panel results">
+        <div class="results-heading">
+          <div class="section-title">
+            <span class="step">03</span>
+            <div><h2>Detection results</h2><p id="results-note">Annotated images and a CSV summary will appear here.</p></div>
+          </div>
+          <div class="download-actions">
+            <button id="download-zip" class="secondary-button" type="button" hidden>Download images ZIP</button>
+            <button id="download-csv" class="secondary-button" type="button" hidden>Download CSV</button>
+          </div>
+        </div>
+
+        <div id="empty-state" class="empty-state">
+          <div class="empty-graphic" aria-hidden="true"><span></span><i></i><b></b></div>
+          <h3>Ready when you are</h3>
+          <p>Load the CB-MS R-CNN model and add images to start browser-based segmentation.</p>
+          <div class="empty-steps"><span>Load model</span><i></i><span>Add images</span><i></i><span>Review results</span></div>
+        </div>
+        <div id="progress-state" class="progress-state" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <strong id="progress-title">Preparing inference…</strong>
+          <p id="progress-detail">Large images and CPU inference may take a little time.</p>
+        </div>
+        <div id="summary" class="summary" hidden></div>
+        <div id="results-grid" class="results-grid"></div>
+        <p class="results-footnote">Predictions are model estimates, not engineering assessments. Review detections before making maintenance decisions.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <span>CB-MS R-CNN</span><i>·</i> Context-Balanced Mask-Scoring for sidewalk inspection <i>·</i> © SIMS Lab
+  </footer>
+</body>
+</html>
