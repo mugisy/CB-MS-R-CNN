@@ -4,7 +4,7 @@
 [![MMDetection](https://img.shields.io/badge/MMDetection-3.3.0-blue.svg)](https://github.com/open-mmlab/mmdetection)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.1.0%2Bcu118-ee4c2c.svg)](https://pytorch.org/)
 
-**Browser inference:** [Open the static frontend](index.html) · [Usage and validation notes](docs/BROWSER_INFERENCE.md)
+**Browser inference:** [Open the hosted frontend](https://mugisy.github.io/CB-MS-R-CNN/) · [Usage and validation notes](docs/BROWSER_INFERENCE.md)
 
 Official implementation of **CB-MS R-CNN**, an instance-segmentation model for
 concrete sidewalk surface defects (cracks, defective curbs, spalling, weed
